@@ -88,23 +88,33 @@
     if (JK.filters && JK.filters.diet()) loadDiet(); /* Halal / Vegan filter: all of those places, from any zoom */
     if (lz < (far ? 11 : 13)) return; /* a filter on = tiles load from further away */
     var b = map.getBounds(), c = b.getCenter(); if (c.lat < 18 || c.lat > 54 || c.lng < 73 || c.lng > 146) return;
-    index().then(function (L) {
-      if (!L) return;
-      var W = b.getWest(), E = b.getEast(), N = b.getNorth(), S = b.getSouth(), rg = {}, hit = [];
-      L.forEach(function (l) { /* tiles that touch the screen, with their distance (in zoom-12 squares) to the middle */
-        var r = rg[l.z] || (rg[l.z] = [tx(W, l.z), tx(E, l.z), Math.floor(fy(N, l.z)), Math.floor(fy(S, l.z)), (c.lng + 180) / 360 * Math.pow(2, l.z), fy(c.lat, l.z)]);
+    keep = new Set();
+    load(b.getWest(), b.getEast(), b.getNorth(), b.getSouth(), c.lat, c.lng, (far && lz < 13 ? 1.5 : 1) * budget());
+  }
+  var budget = function () { return innerWidth > 700 ? 90000 : 45000; };
+  /* the List screen: every tile within km of a point (same loading and memory limits as the map); resolves true when it was too much to load all */
+  function around(lat, lng, km) {
+    var dh = km / 111.32, dw = km / (111.32 * Math.cos(lat * Math.PI / 180));
+    return load(lng - dw, lng + dw, lat + dh, lat - dh, lat, lng, budget());
+  }
+  function load(W, E, N, S, lat, lng, max) {
+    return index().then(function (L) {
+      if (!L) return false;
+      var rg = {}, hit = [], cut = false;
+      L.forEach(function (l) { /* tiles that touch the box, with their distance (in zoom-12 squares) to the middle */
+        var r = rg[l.z] || (rg[l.z] = [tx(W, l.z), tx(E, l.z), Math.floor(fy(N, l.z)), Math.floor(fy(S, l.z)), (lng + 180) / 360 * Math.pow(2, l.z), fy(lat, l.z)]);
         if (l.x < r[0] || l.x > r[1] || l.y < r[2] || l.y > r[3]) return;
         var dx = Math.max(l.x - r[4], 0, r[4] - l.x - 1), dy = Math.max(l.y - r[5], 0, r[5] - l.y - 1), s = Math.pow(2, l.z - 12);
         hit.push([(dx * dx + dy * dy) / (s * s), l]);
       });
       hit.sort(function (p, q) { return p[0] - q[0]; });
-      var budget = (far && lz < 13 ? 1.5 : 1) * (innerWidth > 700 ? 90000 : 45000), used = 0, now = Date.now(); keep = new Set();
+      var used = 0, now = Date.now();
       for (var i = 0; i < hit.length; i++) {
-        var l = hit[i][1]; if (i && used + l.n > budget) break; used += l.n;
+        var l = hit[i][1]; if (i && used + l.n > max) { cut = true; break; } used += l.n;
         keep.add(l.k); usedAt.set(l.k, now);
         if (!done.has(l.k) && queue.indexOf(l.k) < 0) queue.push(l.k);
       }
-      run();
+      run(); return cut;
     });
   }
   /* Places the Jakorchi team added (checked) or that 3 visitors confirmed: a small table in the database (view new_places_public), read only.
@@ -145,5 +155,5 @@
   /* places this phone added (kept on the phone): they show for the person who added them even before 3 phones confirmed */
   var mineSet = function () { try { var a = JSON.parse(localStorage.getItem("jk_npmine")); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
   function npForce() { npBox = null; var m = JK.mapObj(); if (m) npLoad(m); }
-  JK.places = { countryAt: countryOf, mine: function (id) { return mineSet().indexOf(id) >= 0; }, addMine: function (id) { var a = mineSet(); a.push(id); try { localStorage.setItem("jk_npmine", JSON.stringify(a.slice(-200))); } catch (e) {} }, reloadTeam: npForce, list: list, get: function (id) { return byId.get(id); }, add: function (p) { if (p && !byId.has(p.id)) { byId.set(p.id, p); list.push(p); } }, want: function () { clearTimeout(timer); timer = setTimeout(want, 500); }, dname: dname, localName: localName };
+  JK.places = { countryAt: countryOf, mine: function (id) { return mineSet().indexOf(id) >= 0; }, addMine: function (id) { var a = mineSet(); a.push(id); try { localStorage.setItem("jk_npmine", JSON.stringify(a.slice(-200))); } catch (e) {} }, reloadTeam: npForce, around: around, list: list, get: function (id) { return byId.get(id); }, add: function (p) { if (p && !byId.has(p.id)) { byId.set(p.id, p); list.push(p); } }, want: function () { clearTimeout(timer); timer = setTimeout(want, 500); }, dname: dname, localName: localName };
 })();

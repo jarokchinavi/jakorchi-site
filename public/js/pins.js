@@ -1,8 +1,8 @@
 /* Which places show on the map, and how (rules from the old app, nothing is drawn all at once):
    - below zoom 13 nothing, except places you saved (always their own marker, from every zoom, never in a cluster)
-   - zoom 13-14: a few calm numbered stacks (cell 170 px, then 140 px; at most 8 on a phone, 14 on a big screen, nearest to the middle first, room between them; lone places wait for zoom 15); tap = zoom in 2
+   - zoom 13-14: a few calm numbered stacks (cell 170 px, then 140 px; at most 4 on a phone, 8 on a big screen, nearest to the middle first, room between them; lone places wait for zoom 15); tap = zoom in 2
    - pins and stacks are only redrawn when the map is calm (moveend), never while you pinch or drag; they fade in and out
-   - zoom 15+: single pins, best first (rating, then how much we know), a pin is skipped when it would touch another: at most 18 at zoom 15, 30 at 16, 48 at 17, 70 at 18, 100 at 19
+   - zoom 15+: single pins, best first (rating, then how much we know), a pin is skipped when it would come close to another: on a phone at most 8 at zoom 15, 12 at 16, 18 at 17, 24 at 18, 30 at 19 (big screen: twice as many)
    - only places in view (plus a little margin); the screen is redrawn at most every 200 ms
    Zoom numbers here are the classic ones (MapLibre + 1). JK.pins: sync() · soon() · select(id) */
 (function () {
@@ -46,29 +46,29 @@
       var cs = tier[0], W = 256 * Math.pow(2, z);
       var d2 = function (r) { return Math.pow(r.lat - c.lat, 2) + Math.pow(r.lng - c.lng, 2); };
       var key = function (r) { var sn = Math.sin(r.lat * Math.PI / 180), x = (r.lng + 180) / 360 * W, y = (.5 - Math.log((1 + sn) / (1 - sn)) / (4 * Math.PI)) * W; return Math.floor(x / cs) + "," + Math.floor(y / cs); };
-      if (JK.filters.active() && JK.filters.total() <= 60) vis = cand;
+      if (JK.filters.active() && JK.filters.total() <= 12) vis = cand;
       else if (CL) {
         var g = new Map();
         cand.forEach(function (r) { var k = key(r), o = g.get(k), f = JK.pinui.flags(r); if (o) { o.n++; o.la += r.lat; o.ln += r.lng; if (f.h) o.h = 1; if (f.v) o.v = 1; } else g.set(k, { n: 1, la: r.lat, ln: r.lng, r: r, h: f.h ? 1 : 0, v: f.v ? 1 : 0 }); });
-        var ar = Array.from(g.entries()), CMAX = innerWidth > 700 ? 14 : 8, singles = [];
-        if (z < 11 && JK.filters.diet()) CMAX = innerWidth > 700 ? 60 : 30; /* a whole country of halal / vegan places: more stacks, still with room between them */
-        /* calm: only a few stacks (8 on a phone, 14 on a big screen), nearest to the middle first, with room between them;
+        var ar = Array.from(g.entries()), CMAX = innerWidth > 700 ? 8 : 4, singles = [];
+        if (z < 11 && JK.filters.diet()) CMAX = innerWidth > 700 ? 20 : 8; /* a whole country of halal / vegan places: a few more stacks, still with room between them */
+        /* calm: only a few stacks (4 on a phone, 8 on a big screen), nearest to the middle first, with room between them;
            lone places wait until zoom 15 (only shown when there are hardly any stacks, so the map is never empty) */
         var tc = [];
         ar.map(function (x) { return [Math.pow(x[1].la / x[1].n - c.lat, 2) + Math.pow(x[1].ln / x[1].n - c.lng, 2), x]; }).sort(function (p, q) { return p[0] - q[0]; }).forEach(function (e) {
           var o = e[1][1];
           if (o.n < 2) { singles.push(o.r); return; }
           if (cls.length >= CMAX) return;
-          var px = map.project([o.ln / o.n, o.la / o.n]); if (tc.some(function (t) { return Math.abs(t[0] - px.x) < 150 && Math.abs(t[1] - px.y) < 70; })) return; tc.push([px.x, px.y]);
+          var px = map.project([o.ln / o.n, o.la / o.n]); if (tc.some(function (t) { return Math.abs(t[0] - px.x) < 170 && Math.abs(t[1] - px.y) < 110; })) return; tc.push([px.x, px.y]);
           cls.push([e[1][0], o.la / o.n, o.ln / o.n, o.n, o.h, o.v]);
         });
-        if (cls.length < 3) singles.slice(0, 6 - cls.length).forEach(function (r) { vis.push(r); });
+        if (cls.length < 3) singles.slice(0, 4 - cls.length).forEach(function (r) { vis.push(r); });
         ar = [];
       } else {
         /* like the big map apps: the closer you are, the more you see. The best places first (rating, then how much we know),
            and a pin is only added when it does not touch one that is already there. */
-        var cap = z < 16 ? 18 : z < 17 ? 30 : z < 18 ? 48 : z < 19 ? 70 : 100, taken = [];
-        var near = function (px) { for (var k = 0; k < taken.length; k++) if (Math.abs(taken[k][0] - px.x) < 84 && Math.abs(taken[k][1] - px.y) < 56) return true; return false; };
+        var cap = (z < 16 ? 8 : z < 17 ? 12 : z < 18 ? 18 : z < 19 ? 24 : 30) * (innerWidth > 700 ? 2 : 1), taken = [];
+        var near = function (px) { for (var k = 0; k < taken.length; k++) if (Math.abs(taken[k][0] - px.x) < 112 && Math.abs(taken[k][1] - px.y) < 72) return true; return false; };
         saved.forEach(function (r) { var px = map.project([r.lng, r.lat]); taken.push([px.x, px.y]); });
         if (selP) { var sp = map.project([selP.lng, selP.lat]); taken.push([sp.x, sp.y]); }
         cand.sort(function (a, b) { return score(b) - score(a) || d2(a) - d2(b); });

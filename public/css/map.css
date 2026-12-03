@@ -114,6 +114,9 @@ html.typing .chips{display:none}
 .lhead h1{font:400 34px/1.1 var(--serif);letter-spacing:-.02em}
 .lhead .round{position:relative}
 .lsort .chip{height:38px;padding:0 14px}
+.lrad{display:flex;align-items:center;gap:14px;margin-top:6px}.lrad[hidden]{display:none}
+.lrad input{flex:1;min-width:0;height:36px;accent-color:var(--pgo);touch-action:pan-y}
+.lrad output{flex:none;min-width:52px;text-align:end;font:600 14px var(--sans);color:var(--ink)}
 .lbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;width:100%;max-width:440px;margin:0 auto;padding:6px 22px calc(max(22px,env(safe-area-inset-bottom)) + 88px)}
 .lcount{color:var(--mu);font-size:13px;margin:14px 2px 4px}
 .lempty{color:var(--mu);margin:18px 2px;line-height:1.45}
