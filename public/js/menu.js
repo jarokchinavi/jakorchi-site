@@ -3,7 +3,7 @@
 (function () {
   var T = function (k) { return JK.i18n.T(k); }, esc = JK.ui.esc;
   var sheet = document.querySelector("#menuSheet .sheet"), installEv = null;
-  var GL = { fav: "heart", go: "flag", bake: "bread", coffee: "coffee", list: "list" };
+  var GL = JK.lists.ICONS;
   var standalone = (navigator.standalone === true) || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEv = e; });
   function q(icon, label, attr) { return '<button type="button" class="qa" ' + attr + '><i>' + JK.ic(icon, 26) + "</i><span>" + esc(T(label)) + "</span></button>"; }

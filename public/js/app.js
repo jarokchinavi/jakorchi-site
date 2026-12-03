@@ -1,5 +1,5 @@
 /* Jakorchi start: version number, fonts, and the self-reload when a new version is live. */
-const BUILD="2026-12-03.1";
+const BUILD="2026-12-03.2";
 window.JK = { build: BUILD, layerOpen: function () { return false; } };
 
 /* iPhone pinch gesture: off on every screen except the map (the map screen will handle its own pinch) */
@@ -27,7 +27,10 @@ function checkVersion() {
     if (!j || !j.v || j.v === BUILD || window.JK.layerOpen()) return;
     var k = "jk_reloaded_" + j.v;
     try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) { return; }
-    location.reload();
+    /* throw away any saved copy of the new version first (in case it was saved while the release was still going out) */
+    var go = function () { location.reload(); };
+    if (!window.caches) return go();
+    caches.keys().then(function (ns) { return Promise.all(ns.map(function (n) { return caches.open(n).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (q) { return q.url.indexOf("?v=" + j.v) > 0; }).map(function (q) { return c.delete(q); })); }); }); })); }).then(go, go);
   }).catch(function () {});
 }
 document.addEventListener("visibilitychange", function () { if (!document.hidden) checkVersion(); });

@@ -53,6 +53,12 @@
     road_pier: { "line-color": "rgb(70,70,72)" }, road_area_pier: { "fill-color": "rgb(60,60,62)" }
   };
 
+  /* lighter to draw (slower phones): flat buildings (the map never tilts) and no icons of other shops from the background map */
+  function slim(st) {
+    st.layers = st.layers.filter(function (l) { return l.type !== "fill-extrusion" && !/^poi_r\d/.test(l.id); });
+    st.layers.forEach(function (l) { if (l.id === "building") delete l.maxzoom; });
+  }
+
   /* ---- labels in the map language (jk_maplet: auto | latin | language code) ---- */
   function mapCode() { var v = "auto"; try { v = JSON.parse(localStorage.getItem("jk_maplet")) || "auto"; } catch (e) {} return v === "auto" ? JK.i18n.get() : v === "latin" ? "en" : v; }
   function labelExpr(c) {
@@ -71,7 +77,7 @@
       if (st && Array.isArray(st.layers)) { try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), s: st })); } catch (e) {} return st; } return null; }).catch(function () { return null; });
     return got.then(function (st) {
       if (!st) return RASTER;
-      st = JSON.parse(JSON.stringify(st)); if (dark) darken(st); return JK.mapLabels(st);
+      st = JSON.parse(JSON.stringify(st)); slim(st); if (dark) darken(st); return JK.mapLabels(st);
     });
   };
 })();

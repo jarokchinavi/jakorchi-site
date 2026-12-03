@@ -159,7 +159,7 @@
     clearTimeout(prT); prT = setTimeout(changed, 200);
   });
   document.addEventListener("jk:lang", function () { if (document.getElementById("filtSheet") && !document.getElementById("filtSheet").hidden) render(); });
-  JK.filters = { follow: follow, state: S, pass: pass, match: rest, chipsHtml: chipsHtml, count: count, savedPass: savedPass, active: active, far: far, diet: diet, minZoom: minZoom, total: total, open: function () { render(); JK.sheet.open("filtSheet"); },
+  JK.CATS = CATS; JK.filters = { follow: follow, state: S, pass: pass, match: rest, chipsHtml: chipsHtml, count: count, savedPass: savedPass, active: active, far: far, diet: diet, minZoom: minZoom, total: total, open: function () { render(); JK.sheet.open("filtSheet"); },
     setList: function (id) { S.list = id; changed(); }, redraw: mark,
     setFood: function (slug) { S.food = JK.food.label(slug); S.alt = JK.food.alt(S.food).concat(slug); changed(); JK.toast(S.food); } };
   document.addEventListener("jk:places", function () { cache = null; });

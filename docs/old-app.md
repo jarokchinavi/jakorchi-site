@@ -9,7 +9,7 @@ Read before search, card, filters, report or review work. Map, pins, List, filte
 - Place row, 18 cols: id, name, localName, cat, cuisine, lat, lng, halal, vegan, hours, addr, web, (empty: area removed), country, vegetarian, phone, nm, sub
 - Names: real name · English only if OSM has it or known chain (`BRANDS`) · no made-up Latin
 - Food type: OSM cuisine or `FOODS` word list (≈ guessed) · search in any language via `foods.json`
-- Texts: `T(key)`, English = key · only the chosen `lang/<code>.json` is downloaded · `lang/phrases.json` loads when opened · ar = right-to-left, map stays left-to-right
+- Texts: `T(key)`, English = key · only the chosen `lang/<code>.json` is downloaded · ar = right-to-left, map stays left-to-right
 - Reports: closed / halal / vegan-vegetarian yes-no + food type · "closed" label from 3 yes and more yes than no
 - Saved places + lists only on the phone · Jakorchi Plus "coming soon"
 - Editor mode hidden: open app with `#editor` at end of address (stays in menu once the code is on)

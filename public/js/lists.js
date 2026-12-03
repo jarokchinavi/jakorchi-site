@@ -52,5 +52,5 @@
   function name(l) { return l.n || JK.i18n.T(l.d); }
   /* read the saved data from the phone storage again (after an account sync or a sign-out) */
   function reload() { read(); document.dispatchEvent(new Event("jk:lists")); }
-  JK.lists = { reload: reload, all: all, of: of, toggle: toggle, add: add, places: places, glyph: glyph, name: name, count: count, maxLists: MAXLISTS, full: function () { return user.length >= MAXLISTS; } };
+  JK.lists = { ICONS: { fav: "heart", go: "flag", bake: "bread", coffee: "coffee", list: "list" }, reload: reload, all: all, of: of, toggle: toggle, add: add, places: places, glyph: glyph, name: name, count: count, maxLists: MAXLISTS, full: function () { return user.length >= MAXLISTS; } };
 })();

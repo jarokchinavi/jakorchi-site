@@ -1,4 +1,5 @@
 node_modules/
+__pycache__/
 .wrangler/
 *.osm.pbf
 tools/places-flat/

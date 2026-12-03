@@ -7,7 +7,7 @@
 (function () {
   var T = function (k) { return JK.i18n.T(k); }, esc = JK.ui.esc;
   var scr = document.getElementById("mapscr"), x = null, p = null, st = null, busy = false;
-  var CATS = [["restaurant", "Restaurants"], ["coffee", "Coffee & tea"], ["dessert", "Desserts & bakery"], ["drinks", "Drinks & bars"], ["fast", "Street food & fast food"]];
+  var CATS = JK.CATS;
   function build() {
     x = document.createElement("div"); x.className = "addx"; x.hidden = true; x.setAttribute("aria-hidden", "true");
     /* a plain + (a cream outline behind it so it reads on every map) */

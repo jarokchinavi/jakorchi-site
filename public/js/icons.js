@@ -21,12 +21,11 @@
     drinks: '<path d="M6 9h9v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM15 11h2.2a1.8 1.8 0 0 1 1.8 1.8v2.4a1.8 1.8 0 0 1-1.8 1.8H15M6 9a2.5 2.5 0 0 1 3-2.5 3 3 0 0 1 5.5 1A2 2 0 0 1 15 9"/>',
     fast: '<path d="M4 20L20 4"/><circle cx="9" cy="15" r="2.3"/><circle cx="13" cy="11" r="2.3"/><circle cx="17" cy="7" r="2.3"/>',
     search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
-    sliders: '<path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
     locate: '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
     home: '<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
     map: '<path d="M9 4L3 6.5v14L9 18l6 2.5 6-2.5v-14L15 6.5zM9 4v14M15 6.5v14"/>',
     list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2"/>',
-    menu: '<path d="M4 8h16M4 16h10"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
     heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
     listplus: '<path d="M4 7h11M4 12h8M4 17h6M17 14v6M14 17h6"/>',
     addpin: '<path d="M12 21s-6-5.5-6-10.5a6 6 0 0 1 12 0c0 5-6 10.5-6 10.5zM12 8v5M9.5 10.5h5"/>',
@@ -35,7 +34,6 @@
     gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     install: '<path d="M12 4v11M7.5 11L12 15.5 16.5 11M5 19h14"/>',
     city: '<path d="M4 20V9l6-3v14M10 20V4l9 3v13M3 20h18M13 10h3M13 13h3M13 16h3"/>',
-    explore: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
     halal: '<path d="M18 14.5A7 7 0 1 1 10 5a5.5 5.5 0 0 0 8 9.5z"/>',
     leaf: '<path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14M5 19l8-8"/>',
     flag: '<path d="M6 21V4M6 5h11l-2.5 3.5L17 12H6"/>',
@@ -59,7 +57,6 @@
     grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
     coin: '<circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 4.5 3-4.5M9.5 13h5M9.5 15.5h5M12 13v5"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
-    bookmark: '<path d="M7 4h10v17l-5-4-5 4z"/>',
     check: '<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.2"/>'
   };
   JK.ic = function (n, s) { return '<svg class="ic"' + (s ? ' style="width:' + s + 'px;height:' + s + 'px"' : "") + ' viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || "") + '</svg>'; };

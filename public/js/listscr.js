@@ -41,13 +41,13 @@
     lc.innerHTML = JK.filters.chipsHtml();
     if (sort === "top" || sort === "cheap" || sort === "exp") JK.ratings.all();
     var S = JK.filters.state, saved = S.fav || S.list; radBox.hidden = !!saved; radText();
-    var c = center(saved), L = items(c).map(function (r) { return { r: r, d: km(c, r), a: JK.ratings.avg(r.id), p: JK.ratings.price(r.id) }; });
+    var c = center(saved), by = sort !== "near", L = items(c).map(function (r) { return { r: r, d: km(c, r), a: by ? JK.ratings.avg(r.id) : null, p: by ? JK.ratings.price(r.id) : null }; });
     L.sort(function (x, y) {
       if (sort === "top") { var ax = x.a == null ? -1 : x.a, ay = y.a == null ? -1 : y.a; if (ax !== ay) return ay - ax; }
       else if (sort === "cheap" || sort === "exp") { var px = x.p || 0, py = y.p || 0; if ((px === 0) !== (py === 0)) return px === 0 ? 1 : -1; if (px !== py) return sort === "cheap" ? px - py : py - px; }
       return x.d - y.d;
     });
-    var top = L.slice(0, shown); JK.ratings.want(top.map(function (x) { return x.r.id; }));
+    var top = L.slice(0, shown); top.forEach(function (x) { x.a = JK.ratings.avg(x.r.id); x.p = JK.ratings.price(x.r.id); }); JK.ratings.want(top.map(function (x) { return x.r.id; }));
     var m = JK.mapObj(), hint = m && m.getZoom() + 1 < 11;
     var h = '<p class="lcount">' + L.length + (cut && !saved ? "+" : "") + " " + esc(T(L.length === 1 ? "place" : "places")) + "</p>";
     if (!L.length) h += '<p class="lempty">' + esc(!saved && hint ? T("Zoom in closer to see restaurants.") : T("No places match. Try another filter, search, or zoom the map to load more places.")) + "</p>";

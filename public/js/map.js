@@ -18,7 +18,7 @@
   document.addEventListener("jk:filters", noteUpdate);
   function create(st) {
     var v = load("jk_view", null); if (!v || typeof v.lat !== "number") v = { lat: 35.6812, lng: 139.7671, z: 12.5 };
-    map = new maplibregl.Map({ container: "map", style: st, center: [v.lng, v.lat], zoom: v.z, minZoom: 1, maxZoom: 20, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 100 });
+    map = new maplibregl.Map({ container: "map", style: st, center: [v.lng, v.lat], zoom: v.z, minZoom: 1, maxZoom: 20, attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, fadeDuration: 100, pixelRatio: Math.min(window.devicePixelRatio || 1, navigator.deviceMemory <= 3 ? 1.5 : 2) }); /* sharper than this costs speed, not looks */
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
     /* while you pinch or drag nothing is rebuilt; pins, stacks and data wait until the map is calm (smooth, no flicker) */

@@ -3,7 +3,7 @@
 (function () {
   var T = function (k) { return JK.i18n.T(k); }, esc = JK.ui.esc;
   var sheet = document.querySelector("#saveSheet .sheet"), cur = null;
-  var GL = { fav: "heart", go: "flag", bake: "bread", coffee: "coffee", list: "list" };
+  var GL = JK.lists.ICONS;
   function render() {
     if (!cur) return;
     sheet.innerHTML = '<div class="handle"></div><div class="fhead"><h2>' + esc(T("Save to a list")) + '</h2><button type="button" class="round sm" data-sheet-close aria-label="' + esc(T("Close")) + '">' + JK.ic("close", 20) + "</button></div>" +

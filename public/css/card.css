@@ -47,7 +47,6 @@
 .inf small{display:block;color:var(--mu);font-size:12px;margin-bottom:2px}
 .inf a{color:var(--ink)}
 .cprow{width:100%;text-align:start;align-items:center}.cprow>span{flex:1}.cprow>svg:last-child{margin-top:0;color:var(--mu)}
-.cp{display:inline-grid;vertical-align:middle;color:var(--mu);margin-inline-start:6px}
 .src{font-size:12px;color:var(--mu);margin-top:12px}
 .warnb{display:flex;gap:10px;margin-top:10px;background:var(--surface);border-radius:18px;padding:12px 14px;font-size:12.5px;line-height:1.4;color:var(--mu)}
 .warnb svg{flex:none;color:var(--gold)}.warnb b{color:var(--ink)}
@@ -86,7 +85,5 @@
 .yn>span,.qb>span{grid-column:1/-1;font:600 15px var(--sans);color:var(--ink)}
 .yn .chip{height:46px;padding:0 8px;font-size:15px}
 .qb{margin-top:22px}.qb>span{display:block;margin-bottom:10px}
-.fswipe{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:22px;margin:6px -22px 0;padding:4px 22px 8px;scrollbar-width:none}
-.fswipe::-webkit-scrollbar{display:none}.fswipe[hidden],.frow[hidden]{display:none}
+.frow[hidden]{display:none}
 .fsug{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}.fsug:empty{display:none}.fsug .chip{height:44px;padding:0 16px 0 12px;font-size:14px}
-.fswipe .chip{height:44px;padding:0 16px 0 12px;font-size:14px;scroll-snap-align:start;justify-content:flex-start}
